@@ -13,12 +13,12 @@ import Process from '../components/Process.astro';
 import Team from '../components/Team.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
-import faviconSource from '../../logo_pestaña.png';
+import isotipo from '../assets/isotipo.png';
 
 const titulo = 'Space Creative | Sitios web, sistemas y redes en Honduras';
 const descripcion = 'Creamos sistemas a la medida, sitios web y redes sociales para empresas en Honduras. Estamos en La Ceiba.';
-const favicon = await getImage({ src: faviconSource, width: 64, format: 'png' });
-const appleIcon = await getImage({ src: faviconSource, width: 180, format: 'png' });
+const favicon = await getImage({ src: isotipo, width: 192, format: 'png' });
+const appleIcon = await getImage({ src: isotipo, width: 180, format: 'png' });
 ---
 
 <!doctype html>
@@ -35,7 +35,8 @@ const appleIcon = await getImage({ src: faviconSource, width: 180, format: 'png'
 		<meta property="og:description" content={descripcion} />
 		<meta property="og:locale" content="es_HN" />
 		<meta name="theme-color" content="#00a2fd" />
-		<link rel="icon" type="image/png" href={favicon.src} />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" type="image/png" sizes="192x192" href={favicon.src} />
 		<link rel="apple-touch-icon" href={appleIcon.src} />
 	</head>
 	<body>
