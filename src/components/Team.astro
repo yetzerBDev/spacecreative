@@ -1,17 +1,19 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { enlaceWhatsApp } from '../data/contacto';
+import { enlaceWhatsApp, whatsapp, whatsappJesus } from '../data/contacto';
 
 const equipo = [
 	{
 		nombre: 'Yetzer',
 		frase: 'Construye lo que tu negocio necesita para funcionar.',
 		area: 'Sistemas, sitios web y seguridad',
+		numero: whatsapp,
 	},
 	{
 		nombre: 'Jesús',
 		frase: 'Hace que la gente conozca tu negocio y se quede.',
 		area: 'Marca, contenido y redes sociales',
+		numero: whatsappJesus,
 	},
 ];
 ---
@@ -31,7 +33,7 @@ const equipo = [
 					<p class="area">{p.area}</p>
 					<a
 						class="enlace"
-						href={enlaceWhatsApp(`Hola, quiero hablar con ${p.nombre} sobre un proyecto.`)}
+						href={enlaceWhatsApp(`Hola, quiero hablar con ${p.nombre} sobre un proyecto.`, p.numero)}
 						target="_blank"
 						rel="noopener noreferrer"
 					>
