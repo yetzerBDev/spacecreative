@@ -1,0 +1,100 @@
+---
+import Logo from './Logo.astro';
+---
+
+<header data-header>
+	<div class="w">
+		<a class="marca" href="#inicio" aria-label="Space Creative, inicio"><Logo /></a>
+		<a class="seccion" href="#trabajo">Trabajo</a>
+		<a class="seccion" href="#servicios">Servicios</a>
+		<a class="seccion" href="#nosotros">Nosotros</a>
+		<a href="#contacto">Contacto</a>
+	</div>
+</header>
+
+<script>
+	const header = document.querySelector<HTMLElement>('[data-header]')!;
+	const oscuras = [...document.querySelectorAll<HTMLElement>('[data-oscuro]')];
+	let anterior = 0;
+	let pendiente = 0;
+
+	const pintar = () => {
+		pendiente = 0;
+		const y = scrollY;
+		header.classList.toggle('con-marca', y > innerHeight * 0.5);
+		if (Math.abs(y - anterior) > 6) {
+			header.classList.toggle('fuera', y > anterior && y > 120);
+			anterior = y;
+		}
+		header.classList.toggle(
+			'claro',
+			oscuras.some((s) => {
+				const r = s.getBoundingClientRect();
+				return r.top < 40 && r.bottom > 40;
+			})
+		);
+	};
+
+	addEventListener('scroll', () => (pendiente ||= requestAnimationFrame(pintar)), { passive: true });
+	header.addEventListener('focusin', () => header.classList.remove('fuera'));
+	pintar();
+</script>
+
+<style>
+	header {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 20;
+		transition:
+			transform 280ms var(--out),
+			color 180ms ease;
+	}
+
+	.fuera {
+		transform: translateY(-110%);
+	}
+
+	.claro {
+		color: #fff;
+	}
+
+	.w {
+		display: flex;
+		align-items: center;
+		gap: 32px;
+		height: 72px;
+	}
+
+	a {
+		font-size: 16px;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.marca {
+		margin-right: auto;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 220ms ease;
+	}
+
+	.con-marca .marca {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	.marca :global(svg) {
+		width: auto;
+		height: 36px;
+	}
+
+	@media (max-width: 900px) {
+		.w {
+			height: 64px;
+		}
+
+		.seccion {
+			display: none;
+		}
+	}
+</style>

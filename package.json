@@ -12,6 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/libre-franklin": "^6.0.0",
+    "@fontsource-variable/oswald": "^6.0.0",
     "@iconify-json/hugeicons": "^1.2.35",
     "astro": "^7.3.3",
     "astro-icon": "^1.2.0"

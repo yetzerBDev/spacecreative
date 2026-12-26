@@ -1,0 +1,99 @@
+---
+import { Icon } from 'astro-icon/components';
+import { enlaceWhatsApp } from '../data/contacto';
+
+const equipo = [
+	{
+		nombre: 'Yetzer',
+		frase: 'Construye lo que tu negocio necesita para funcionar.',
+		area: 'Sistemas, sitios web y seguridad',
+	},
+	{
+		nombre: 'Jesús',
+		frase: 'Hace que la gente conozca tu negocio y se quede.',
+		area: 'Marca, contenido y redes sociales',
+	},
+];
+---
+
+<section id="nosotros">
+	<h2 class="oculto">Nosotros</h2>
+	{
+		equipo.map((p, i) => (
+			<article class:list={{ oscuro: i === 0 }} data-oscuro={i === 0 ? '' : undefined}>
+				<p class="frase">{p.frase}</p>
+				<div>
+					<h3>
+						{p.nombre}
+						<br />
+						Banegas
+					</h3>
+					<p class="area">{p.area}</p>
+					<a
+						class="enlace"
+						href={enlaceWhatsApp(`Hola, quiero hablar con ${p.nombre} sobre un proyecto.`)}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Hablar con {p.nombre} <Icon name="hugeicons:arrow-up-right-01" size={20} aria-hidden="true" />
+					</a>
+				</div>
+			</article>
+		))
+	}
+</section>
+
+<style>
+	section {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+
+	article {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 72px;
+		min-height: min(90vh, 760px);
+		padding: clamp(40px, 5vw, 84px) clamp(20px, 4.6vw, 76px);
+		background: var(--agua);
+	}
+
+	.oscuro {
+		background: var(--ink);
+		color: #fff;
+	}
+
+	.frase {
+		max-width: 22ch;
+		font-size: clamp(21px, 1.8vw, 27px);
+		font-weight: 500;
+		line-height: 1.35;
+	}
+
+	h3 {
+		font-size: clamp(64px, 8.6vw, 140px);
+		line-height: 1;
+	}
+
+	.area {
+		margin: 22px 0 30px;
+		font-size: 19px;
+	}
+
+	@media (max-width: 900px) {
+		section {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		article {
+			gap: 56px;
+			min-height: 0;
+			padding: 52px 20px;
+		}
+
+		h3 {
+			font-size: clamp(66px, 20vw, 110px);
+		}
+	}
+</style>

@@ -1,310 +1,150 @@
 ---
-import { Icon } from 'astro-icon/components';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { whatsapp } from '../data/contacto';
 
-const waNumber = '50493828622';
-
-const projectTypes = [
-	'Desarrollo web (sitio corporativo o landing)',
-	'Manejo de redes sociales',
-	'Sistemas a la medida',
-	'Solución integral',
-];
+const opciones = ['un sitio web', 'un sistema', 'manejo de redes', 'correos con mi dominio'];
 ---
 
-<section class="contact" id="contacto">
-	<div class="contact-inner" data-reveal>
-		<h2 class="contact-title">Hagamos realidad tu próximo gran hito digital</h2>
-		<p class="contact-lede">
-			Cuéntanos tu meta y recibe una propuesta detallada en menos de 24 horas laborables.
-		</p>
-
-		<div class="form-card">
-			<form class="quote-form" data-quote-form data-wa={waNumber}>
-				<div class="field">
-					<label class="field-label" for="name">Nombre completo</label>
-					<input
-						class="field-input"
-						id="name"
-						name="name"
-						type="text"
-						placeholder="Ej. Carlos Mendoza"
-						autocomplete="name"
-						required
-					/>
-				</div>
-
-				<div class="field">
-					<label class="field-label" for="phone">Teléfono / WhatsApp</label>
-					<input
-						class="field-input"
-						id="phone"
-						name="phone"
-						type="tel"
-						placeholder="+504 9999-9999"
-						autocomplete="tel"
-						inputmode="tel"
-						required
-					/>
-				</div>
-
-				<div class="field">
-					<label class="field-label" for="service">Tipo de proyecto</label>
-					<select class="field-input field-select" id="service" name="service">
-						{projectTypes.map((type) => <option>{type}</option>)}
-					</select>
-				</div>
-
-				<div class="field">
-					<label class="field-label" for="message">Mensaje o detalle del proyecto</label>
-					<textarea
-						class="field-input field-textarea"
-						id="message"
-						name="message"
-						rows="3"
-						placeholder="Describe brevemente qué necesitas y el objetivo de tu empresa..."
-					></textarea>
-				</div>
-
-				<button class="submit" type="submit">Enviar solicitud de cotización</button>
-			</form>
-
-			<p class="form-note">
-				<Icon name="hugeicons:checkmark-circle-02" size={16} class="note-icon" aria-hidden="true" />
-				<span>Respuesta garantizada en 24h laborables · Sin compromiso</span>
-			</p>
-		</div>
+<section id="contacto">
+	<div class="w">
+		<h2 class="oculto">Contacto</h2>
+		<form novalidate data-formulario data-wa={whatsapp}>
+			<div class="frase">
+				Hola, soy{' '}
+				<input name="nombre" placeholder="tu nombre" aria-label="Tu nombre" aria-describedby="error-nombre" autocomplete="name" maxlength="60" />
+				{' '}y necesito{' '}
+				<select name="servicio" aria-label="Lo que necesitas">
+					{opciones.map((o) => <option>{o}</option>)}
+				</select>
+				{' '}para{' '}
+				<span class="final"><input name="para" placeholder="mi negocio" aria-label="Para qué lo necesitas" maxlength="80" />.</span>
+			</div>
+			<div class="accion">
+				<button class="boton" type="submit"><WhatsAppIcon size={22} /> Enviar por WhatsApp</button>
+				<p class="error" id="error-nombre" role="alert"></p>
+			</div>
+		</form>
 	</div>
 </section>
 
 <script>
-	const form = document.querySelector('[data-quote-form]');
+	const form = document.querySelector<HTMLFormElement>('[data-formulario]')!;
+	const campo = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+	const nombre = campo('nombre');
+	const error = form.querySelector('.error')!;
 
-	if (form instanceof HTMLFormElement) {
-		form.addEventListener('submit', (event) => {
-			event.preventDefault();
+	const avisar = (texto: string) => {
+		error.textContent = texto;
+		nombre.setAttribute('aria-invalid', String(Boolean(texto)));
+	};
 
-			const data = new FormData(form);
-			const lines = [
-				'Hola Space Creative, quiero cotizar un proyecto.',
-				`Nombre: ${String(data.get('name') ?? '').trim()}`,
-				`Teléfono: ${String(data.get('phone') ?? '').trim()}`,
-				`Tipo de proyecto: ${String(data.get('service') ?? '').trim()}`,
-			];
+	nombre.addEventListener('input', () => avisar(''));
 
-			const detail = String(data.get('message') ?? '').trim();
-			if (detail) lines.push(`Detalle: ${detail}`);
+	document.querySelectorAll<HTMLAnchorElement>('[data-servicio]').forEach((a) =>
+		a.addEventListener('click', (e) => {
+			e.preventDefault();
+			campo('servicio').value = a.dataset.servicio!;
+			form.scrollIntoView({ block: 'center' });
+			nombre.focus({ preventScroll: true });
+		})
+	);
 
-			const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
-			window.open(url, '_blank', 'noopener,noreferrer');
-		});
-	}
+	form.addEventListener('submit', (e) => {
+		e.preventDefault();
+		const quien = nombre.value.trim();
+		if (!quien) {
+			avisar('Escribe tu nombre.');
+			nombre.focus();
+			return;
+		}
+		const para = campo('para').value.trim();
+		const mensaje = `Hola, soy ${quien} y necesito ${campo('servicio').value}${para ? ` para ${para}` : ''}.`;
+		window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(mensaje)}`, '_blank', 'noopener,noreferrer');
+	});
 </script>
 
 <style>
-	.contact {
-		--text: #0a2a66;
-		--muted: #4a5a8c;
-		--line: rgba(10, 42, 102, 0.14);
-		--field-line: rgba(10, 42, 102, 0.2);
-		--dot: #2bd576;
-		--dot-ink: #04210f;
-
-		position: relative;
-		padding: 96px 0;
-		background: #f4f7ff;
-		color: var(--text);
-		font-family: 'DM Sans', system-ui, sans-serif;
+	section {
+		padding-block: clamp(88px, 10.5vw, 170px);
 	}
 
-	@media (min-width: 640px) {
-		.contact {
-			padding: 128px 0;
-		}
+	.frase {
+		font-family: var(--titulo);
+		font-size: clamp(34px, 5.5vw, 84px);
+		line-height: 1.42;
+		letter-spacing: -0.012em;
 	}
 
-	.contact-inner {
-		position: relative;
-		z-index: var(--z-content);
-		max-width: 56rem;
-		margin: 0 auto;
-		padding: 0 24px;
-		text-align: center;
+	input,
+	select {
+		width: 5.2em;
+		max-width: 100%;
+		height: 1.22em;
+		padding: 0 0.06em;
+		border: 0;
+		border-bottom: 2px solid var(--ink);
+		border-radius: 0;
+		background: none;
+		color: var(--acento);
+		letter-spacing: inherit;
+		line-height: 1.15;
 	}
 
-	.contact-title {
-		font: 600 clamp(1.75rem, 1.1rem + 2.6vw, 3rem)/1.12 'Sora', sans-serif;
-		letter-spacing: -0.035em;
-		color: var(--text);
-		margin: 0 auto;
-		max-width: 18ch;
-	}
-
-	.contact-lede {
-		margin: 20px auto 0;
-		max-width: 34ch;
-		font-size: 1.1rem;
-		line-height: 1.6;
-		color: var(--muted);
-	}
-
-	.form-card {
-		max-width: 36rem;
-		margin: 44px auto 0;
-		padding: 28px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-panel);
-		background: #ffffff;
-		box-shadow: 0 24px 48px -32px rgba(10, 42, 102, 0.28);
-		text-align: left;
-	}
-
-	@media (min-width: 640px) {
-		.form-card {
-			margin-top: 48px;
-			padding: 40px;
-		}
-	}
-
-	.quote-form {
-		display: flex;
-		flex-direction: column;
-		gap: 18px;
-	}
-
-	.field {
-		display: flex;
-		flex-direction: column;
-		gap: 7px;
-	}
-
-	.field-label {
-		font-size: 0.92rem;
-		font-weight: 500;
-		color: var(--text);
-	}
-
-	.field-input {
-		width: 100%;
-		padding: 13px 16px;
-		border: 1px solid var(--field-line);
-		border-radius: var(--radius-inner);
-		background: #ffffff;
-		font-family: inherit;
-		font-size: 1rem;
-		line-height: 1.5;
-		color: var(--text);
-		transition:
-			border-color 160ms ease,
-			box-shadow 160ms ease;
-	}
-
-	.field-input::placeholder {
-		color: #8292b0;
-	}
-
-	.field-input:focus {
-		outline: none;
-		border-color: var(--text);
-		box-shadow: 0 0 0 3px rgba(10, 42, 102, 0.14);
-	}
-
-	.field-select {
+	select {
+		width: auto;
 		appearance: none;
-		padding-right: 44px;
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a2a66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-		background-repeat: no-repeat;
-		background-position: right 16px center;
-		background-size: 16px;
 		cursor: pointer;
 	}
 
-	.field-textarea {
-		resize: vertical;
-		min-height: 96px;
+	@supports (field-sizing: content) {
+		input,
+		select {
+			width: auto;
+			min-width: 2.6em;
+			field-sizing: content;
+		}
 	}
 
-	.submit {
+	input::placeholder {
+		color: #7584a3;
+		opacity: 1;
+	}
+
+	input:focus,
+	select:focus {
+		border-bottom-color: var(--acento);
+		outline: 0;
+		box-shadow: 0 2px 0 var(--acento);
+	}
+
+	[aria-invalid='true'] {
+		border-color: #c42b1c;
+	}
+
+	.final {
+		white-space: nowrap;
+	}
+
+	.accion {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		justify-content: center;
-		gap: 10px;
-		width: 100%;
-		margin-top: 6px;
-		padding: 15px 22px;
-		border: none;
-		border-radius: var(--radius-pill);
-		background: var(--dot);
-		color: var(--dot-ink);
-		font-family: 'Sora', sans-serif;
-		font-size: 1rem;
+		gap: 24px 36px;
+		margin-top: 44px;
+	}
+
+	.error {
+		color: #b3261e;
 		font-weight: 600;
-		cursor: pointer;
-		transition:
-			background-color 180ms ease,
-			transform 160ms ease-out;
 	}
 
-	@media (hover: hover) and (pointer: fine) {
-		.submit:hover {
-			background: #37e082;
-		}
+	.error:empty {
+		display: none;
 	}
 
-	.submit:active {
-		transform: scale(0.98);
-	}
-
-	.submit:focus-visible {
-		outline: 3px solid rgba(43, 213, 118, 0.5);
-		outline-offset: 3px;
-	}
-
-	.form-note {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 8px;
-		margin-top: 18px;
-		padding-top: 18px;
-		border-top: 1px solid var(--line);
-		font-size: 0.875rem;
-		color: var(--muted);
-		text-align: center;
-	}
-
-	.note-icon {
-		flex: 0 0 auto;
-		color: var(--dot);
-	}
-
-	@media (max-width: 480px) {
-		.contact {
-			padding: 72px 0;
-		}
-
-		.form-card {
-			padding: 24px 20px;
-			margin-top: 36px;
-		}
-
-		.contact-title {
-			font-size: clamp(1.65rem, 1.25rem + 1vw, 2.25rem);
-		}
-
-		.submit {
-			font-size: 0.95rem;
-			padding: 15px 18px;
-		}
-
-		.form-note {
-			font-size: 0.8125rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.submit,
-		.field-input {
-			transition: none;
+	@media (max-width: 900px) {
+		.boton {
+			width: 100%;
 		}
 	}
 </style>

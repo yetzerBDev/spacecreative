@@ -10,7 +10,7 @@ Apply the skills, then implement. Verify with `npm run build` after each change.
 
 ## Design rules
 
-The approved visual design for this site lives in `example.txt` (root). Every section MUST follow its structure, brand colors, and content.
+The approved visual design for this site is the one built in `src/` (colors and type in `src/styles/global.css`). `example.txt` is the previous design, kept only for reference. Every section MUST follow the current structure, brand colors, and content.
 
 Every change to this site (new sections, features, styles, copy, or visual edits) MUST load and apply the installed design skills via the skill tool before implementing:
 

@@ -1,185 +1,75 @@
-<section class="services" id="servicios">
-	<div class="wrap">
-		<header class="head">
-			<h2>Servicios para hacer crecer tu marca</h2>
-			<p>Diseño moderno y tecnología estable, enfocados en resultados.</p>
-		</header>
+---
+import { Icon } from 'astro-icon/components';
 
-		<div class="bento" data-reveal>
-			<article class="tile tile-lg" id="servicios-web">
-				<h3>Desarrollo web</h3>
-				<p>
-					Sitios corporativos y páginas de venta rápidas, pensadas para convertir visitas en clientes desde
-					el celular.
-				</p>
-				<span class="win">Rápido, moderno y vendedor</span>
-			</article>
+const servicios = [
+	{ nombre: 'Sistemas', valor: 'un sistema' },
+	{ nombre: 'Sitios web', valor: 'un sitio web' },
+	{ nombre: 'Redes', valor: 'manejo de redes' },
+];
+---
 
-			<article class="tile" id="servicios-redes">
-				<h3>Manejo de redes</h3>
-				<p>
-					Estrategia de contenido, diseño gráfico y gestión activa para posicionar tu marca y generar
-					prospectos.
-				</p>
-				<span class="win">Presencia constante y profesional</span>
-			</article>
-
-			<article class="tile" id="servicios-sistemas">
-				<h3>Sistemas a la medida</h3>
-				<p>
-					Paneles de control, portales para clientes y automatizaciones hechas según la operación real de
-					tu empresa.
-				</p>
-				<span class="win">Ahorro de tiempo y cero errores</span>
-			</article>
-		</div>
+<section id="servicios">
+	<div class="w">
+		<h2 class="oculto">Servicios</h2>
+		<ul class="titulo">
+			{
+				servicios.map((s) => (
+					<li>
+						<a href="#contacto" data-servicio={s.valor}>
+							{s.nombre}
+							<Icon name="hugeicons:arrow-up-right-01" aria-hidden="true" />
+						</a>
+					</li>
+				))
+			}
+		</ul>
 	</div>
 </section>
 
 <style>
-	.services {
-		--text: #0a2a66;
-		--muted: #4a5a8c;
-		--line: rgba(10, 42, 102, 0.14);
-		--dot: #2bd576;
-
-		background: #f4f7ff;
-		color: var(--text);
-		font-family: 'DM Sans', system-ui, sans-serif;
+	section {
+		padding-bottom: clamp(96px, 11vw, 180px);
 	}
 
-	.wrap {
-		max-width: 1180px;
-		margin: 0 auto;
-		padding: 72px 24px;
+	li {
+		border-top: 1px solid var(--linea);
 	}
 
-	@media (min-width: 641px) {
-		.wrap {
-			padding: 112px 24px;
-		}
+	li:last-child {
+		border-bottom: 1px solid var(--linea);
 	}
 
-	.head {
+	a {
 		display: flex;
 		justify-content: space-between;
-		align-items: flex-end;
-		gap: 40px 56px;
-		flex-wrap: wrap;
-		margin-bottom: 48px;
-	}
-
-	h2 {
-		font: 600 clamp(2rem, 3.6vw, 3rem)/1.06 'Sora', sans-serif;
-		letter-spacing: -0.035em;
-		margin: 0;
-		max-width: 12ch;
-		color: var(--text);
-	}
-
-	.head p {
-		font-size: 1.1rem;
-		line-height: 1.55;
-		color: var(--muted);
-		margin: 0;
-		max-width: 30ch;
-	}
-
-	.bento {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 14px;
-	}
-
-	@media (min-width: 641px) {
-		.bento {
-			gap: 18px;
-		}
-	}
-
-	.tile {
-		display: flex;
-		flex-direction: column;
-		background: #ffffff;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-panel);
-		padding: 24px;
-	}
-
-	.tile-lg {
-		grid-column: 1 / -1;
-	}
-
-	h3 {
-		font: 600 1.35rem/1.15 'Sora', sans-serif;
-		letter-spacing: -0.025em;
-		margin: 0;
-		color: var(--text);
-	}
-
-	.tile-lg h3 {
-		font-size: 1.7rem;
-	}
-
-	.tile p {
-		margin: 10px 0 0;
-		font-size: 0.98rem;
-		line-height: 1.6;
-		color: var(--muted);
-		max-width: 46ch;
-	}
-
-	.win {
-		display: flex;
 		align-items: center;
-		gap: 10px;
-		margin-top: 16px;
-		font-weight: 500;
-		font-size: 0.9rem;
-		color: var(--text);
+		padding: 0.06em 0 0.1em;
+		font-size: clamp(50px, 10.4vw, 164px);
+		line-height: 1.2;
+		text-decoration: none;
+		transition:
+			color 200ms ease,
+			transform 280ms var(--out);
 	}
 
-	.win::before {
-		content: '';
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: var(--dot);
-		flex: none;
+	a :global(svg) {
+		width: 0.52em;
+		height: 0.52em;
+		opacity: 0.25;
+		transition:
+			opacity 200ms ease,
+			transform 280ms var(--out);
 	}
 
-	@media (max-width: 640px) {
-		.bento {
-			gap: 8px;
+	@media (hover: hover) and (pointer: fine) {
+		a:hover {
+			color: var(--acento);
+			transform: translateX(0.12em);
 		}
 
-		.tile {
-			padding: 14px;
-		}
-
-		.tile h3 {
-			font-size: 0.98rem;
-		}
-
-		.tile-lg h3 {
-			font-size: 1.15rem;
-		}
-
-		.tile p {
-			margin-top: 6px;
-			font-size: 0.84rem;
-			line-height: 1.45;
-		}
-
-		.tile .win {
-			margin-top: 8px;
-			gap: 6px;
-			font-size: 0.78rem;
-		}
-
-		.tile .win::before {
-			width: 5px;
-			height: 5px;
+		a:hover :global(svg) {
+			opacity: 1;
+			transform: translateX(-0.2em);
 		}
 	}
 </style>
