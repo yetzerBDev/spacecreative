@@ -1,5 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
+import fotoYetzer from '../assets/equipo-yetzer.png';
+import fotoJesus from '../assets/equipo-jesus.png';
 import { enlaceWhatsApp, whatsapp, whatsappJesus } from '../data/contacto';
 
 const equipo = [
@@ -8,12 +11,14 @@ const equipo = [
 		frase: 'Construye lo que tu negocio necesita para funcionar.',
 		area: 'Sistemas, sitios web y seguridad',
 		numero: whatsapp,
+		foto: fotoYetzer,
 	},
 	{
 		nombre: 'Jesús',
 		frase: 'Hace que la gente conozca tu negocio y se quede.',
 		area: 'Marca, contenido y redes sociales',
 		numero: whatsappJesus,
+		foto: fotoJesus,
 	},
 ];
 ---
@@ -23,8 +28,8 @@ const equipo = [
 	{
 		equipo.map((p, i) => (
 			<article class:list={{ oscuro: i === 0 }} data-oscuro={i === 0 ? '' : undefined}>
-				<p class="frase">{p.frase}</p>
-				<div>
+				<div class="texto">
+					<p class="frase">{p.frase}</p>
 					<h3>
 						{p.nombre}
 						<br />
@@ -40,6 +45,7 @@ const equipo = [
 						Hablar con {p.nombre} <Icon name="hugeicons:arrow-up-right-01" size={20} aria-hidden="true" />
 					</a>
 				</div>
+				<Image class="foto" src={p.foto} alt={`${p.nombre} Banegas`} widths={[420, 680]} sizes="(max-width: 900px) 80vw, 480px" quality={88} />
 			</article>
 		))
 	}
@@ -52,13 +58,12 @@ const equipo = [
 	}
 
 	article {
+		position: relative;
 		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		gap: 72px;
-		min-height: min(90vh, 760px);
-		padding: clamp(40px, 5vw, 84px) clamp(20px, 4.6vw, 76px);
-		background: var(--agua);
+		min-height: min(92vh, 780px);
+		padding: clamp(40px, 4.4vw, 72px) clamp(20px, 3.6vw, 60px);
+		background: var(--cielo);
+		overflow: clip;
 	}
 
 	.oscuro {
@@ -66,21 +71,41 @@ const equipo = [
 		color: #fff;
 	}
 
+	.texto {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		width: 46%;
+	}
+
 	.frase {
-		max-width: 22ch;
-		font-size: clamp(21px, 1.8vw, 27px);
+		margin-bottom: auto;
+		font-size: clamp(19px, 1.5vw, 23px);
 		font-weight: 500;
 		line-height: 1.35;
 	}
 
 	h3 {
-		font-size: clamp(64px, 8.6vw, 140px);
+		margin-top: 48px;
+		font-size: clamp(50px, 5.7vw, 104px);
 		line-height: 1;
 	}
 
 	.area {
-		margin: 22px 0 30px;
-		font-size: 19px;
+		max-width: 16ch;
+		margin: 18px 0 26px;
+	}
+
+	.foto {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		width: min(56%, 520px);
+		height: 86%;
+		object-fit: contain;
+		object-position: right bottom;
 	}
 
 	@media (max-width: 900px) {
@@ -89,13 +114,36 @@ const equipo = [
 		}
 
 		article {
-			gap: 56px;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 28px;
 			min-height: 0;
-			padding: 52px 20px;
+			padding: 52px 20px 0;
+		}
+
+		.texto {
+			width: 100%;
+		}
+
+		.frase {
+			max-width: 24ch;
+			font-size: 21px;
 		}
 
 		h3 {
-			font-size: clamp(66px, 20vw, 110px);
+			margin-top: 32px;
+			font-size: clamp(62px, 18vw, 110px);
+		}
+
+		.area {
+			max-width: none;
+		}
+
+		.foto {
+			position: static;
+			align-self: center;
+			width: min(88%, 420px);
+			height: auto;
 		}
 	}
 </style>

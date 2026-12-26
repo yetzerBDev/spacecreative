@@ -1,12 +1,13 @@
 ---
 import Logo from './Logo.astro';
-import { correo, enlaceWhatsApp, telefono } from '../data/contacto';
+import { correo, enlaceWhatsApp, portafolio, telefono } from '../data/contacto';
 ---
 
 <footer data-oscuro>
 	<div class="w">
 		<Logo />
 		<span>La Ceiba, Honduras</span>
+		<a href={portafolio} download>Portafolio PDF</a>
 		<a href={`mailto:${correo}`}>{correo}</a>
 		<a href={enlaceWhatsApp('Hola, Space Creative. Quiero cotizar un proyecto.')} target="_blank" rel="noopener noreferrer">{telefono}</a>
 	</div>

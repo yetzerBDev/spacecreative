@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { portafolio } from '../data/contacto';
 import dantoni from '../logos/dantoni.png';
 import valtech from '../logos/valtech.png';
 import lexterra from '../logos/lexterra.png';
@@ -15,6 +17,9 @@ const clientes = [
 	<div class="w">
 		<h2>También en redes</h2>
 		{clientes.map((c) => <Image src={c.logo} alt={c.nombre} height={192} />)}
+		<a class="enlace" href={portafolio} download>
+			Descargar portafolio (PDF, 3 MB) <Icon name="hugeicons:download-01" size={20} aria-hidden="true" />
+		</a>
 	</div>
 </section>
 
@@ -38,6 +43,11 @@ const clientes = [
 		height: auto;
 		max-height: 96px;
 		margin-inline: auto;
+	}
+
+	.enlace {
+		grid-column: 1 / -1;
+		justify-self: start;
 	}
 
 	@media (max-width: 900px) {
